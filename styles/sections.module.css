@@ -1,0 +1,271 @@
+/* sections.module.css — Shared section styles (Premium v2) */
+
+/* ── Section spacing & container ─────────────────────────── */
+.section {
+  padding: 6rem 0;
+  position: relative;
+}
+
+/* ── Problem Solving ─────────────────────────────────────── */
+.psGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+/* ── Projects ────────────────────────────────────────────── */
+.projectsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 1.5rem;
+}
+
+/* ── System Design ───────────────────────────────────────── */
+.sdCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: border-color var(--t-base), box-shadow var(--t-base);
+}
+
+.sdCard:hover {
+  border-color: var(--border-mid);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+}
+
+.sdCard::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--purple), transparent);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.sdText {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.85;
+  max-width: var(--max-w-text);
+  margin-bottom: 2rem;
+}
+
+.sdPillRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+.sdPill {
+  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.35rem 0.8rem;
+  transition: all var(--t-fast);
+}
+
+.sdPill:hover {
+  color: var(--accent-bright);
+  border-color: var(--accent-border);
+  background: var(--accent-dim);
+}
+
+/* ── GitHub Section ──────────────────────────────────────── */
+.githubCard {
+  background: var(--bg-card-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.githubHeader {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.githubTitle {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.githubStats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.statValue {
+  font-size: 1.5rem;
+  font-weight: 800;
+  font-family: var(--font-mono);
+  color: var(--accent-bright);
+}
+
+.statLabel {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+}
+
+.githubLink {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-mid);
+  padding: 0.6rem 1.25rem;
+  border-radius: var(--radius-sm);
+  transition: all var(--t-base);
+}
+
+.githubLink:hover {
+  background: var(--bg-primary);
+  border-color: var(--accent);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+/* ── Skills ──────────────────────────────────────────────── */
+.skillsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+.skillGroup {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+  transition: all var(--t-base);
+}
+
+.skillGroup:hover {
+  border-color: var(--border-mid);
+  background: var(--bg-card-2);
+}
+
+.skillGroupTitle {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.25rem;
+  font-family: var(--font-mono);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.skillGroupTitle::after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: var(--border-subtle);
+}
+
+.skillList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.skillItem {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: color var(--t-fast);
+}
+
+.skillGroup:hover .skillItem {
+  color: var(--text-primary);
+}
+
+.skillBullet {
+  width: 6px;
+  height: 6px;
+  background: var(--accent-border);
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition: background var(--t-fast);
+}
+
+.skillGroup:hover .skillBullet {
+  background: var(--accent);
+}
+
+/* ── Contact ─────────────────────────────────────────────── */
+.contactRow {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.contactLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1.5rem;
+  text-decoration: none;
+  transition: all var(--t-base);
+}
+
+.contactLink:hover {
+  color: var(--text-primary);
+  border-color: var(--accent-border);
+  background: var(--accent-dim);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+
+/* ── Footer ──────────────────────────────────────────────── */
+.footer {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-family: var(--font-mono);
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* ── Mobile adjustments ──────────────────────────────────── */
+@media (max-width: 640px) {
+  .sdCard { padding: 1.5rem; }
+  .githubStats { gap: 1rem; }
+  .statValue { font-size: 1.25rem; }
+  .contactRow { flex-direction: column; }
+  .contactLink { justify-content: center; }
+}
